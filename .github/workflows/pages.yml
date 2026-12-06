@@ -1,0 +1,46 @@
+name: Test and deploy Pix By Steve
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check JavaScript and assistant answers
+        run: |
+          node --check pix-by-steve/dist/assets/site.js
+          node --check pix-by-steve/dist/assets/assistant.js
+          node --check pix-by-steve/dist/assets/assistant-knowledge.js
+          node pix-by-steve/checks/assistant.cjs
+      - name: Build website
+        run: python3 pix-by-steve/build.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: pix-by-steve/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy test website
+        id: deployment
+        uses: actions/deploy-pages@v4
