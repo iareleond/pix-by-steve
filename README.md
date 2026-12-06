@@ -4,6 +4,14 @@ Modern Gallery website for wedding, family, and corporate photography in Mossel 
 
 The test site includes service pages, Q&A, an original camera-icon FAQ assistant, and a local enquiry brief builder. It contains labelled portfolio placeholders. Neither the assistant nor the enquiry forms sends messages or confirms bookings. No live AI model is connected.
 
+## Public test site
+
+https://iareleond.github.io/pix-by-steve/
+
+Repository: https://github.com/iareleond/pix-by-steve
+
+The repository and test website are public. The test website retains its preview labels and noindex metadata.
+
 ## Local preview
 
 ```sh

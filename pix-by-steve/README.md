@@ -44,7 +44,7 @@ Helpful, specific, crawlable information supports search and AI discovery; ranki
 
 ## Hosting status
 
-The Sites hosting tools were unavailable during this session. No Site project was registered, no hosting credentials were created, and nothing was deployed publicly. The local source is ready for review and further completion.
+The website is deployed for testing with GitHub Pages at https://iareleond.github.io/pix-by-steve/. Source: https://github.com/iareleond/pix-by-steve. The user approved making the repository public. Pushes to main test, build, and deploy the site through .github/workflows/pages.yml. The test deployment retains its preview labels and noindex metadata; it is publicly accessible. No Sites project or Sites hosting credentials were created.
 
 ## Camera assistant
 
